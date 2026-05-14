@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unreal-app
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: unreal
+  template:
+    metadata:
+      labels:
+        app: unreal
+    spec:
+      containers:
+        - name: unreal-container
+          image: stream-test-app:latest
+          imagePullPolicy: Never
+          command: ["./Stream_Test.sh"]
+          args:
+            - "-PixelStreamingIP=signalling-service"
+            - "-PixelStreamingPort=8888"
+            - "-RenderOffScreen"
+            - "-Windowed"
+            - "-ResX=1280"
+            - "-ResY=720"
+            - "-ForceRes"
+            - "-vulkan"
+            - "-LogCmds=LogPixelStreaming2RTC Verbose"
+            - "-AudioMixer"
+
+            
+
+          env:
+            - name: NVIDIA_DRIVER_CAPABILITIES
+              value: all
+            - name: NVIDIA_VISIBLE_DEVICES
+              value: all
+          resources:
+            limits:
+              nvidia.com/gpu: 1

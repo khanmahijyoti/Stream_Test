@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: signalling-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: signalling
+  template:
+    metadata:
+      labels:
+        app: signalling
+    spec:
+      containers:
+      - name: signalling-container
+        image: signalling-server:latest
+        imagePullPolicy: Never # Use your local image
+        ports:
+        - containerPort: 8080 # Browser port
+        - containerPort: 8888 # Unreal Engine stream port
