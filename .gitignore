@@ -1,0 +1,42 @@
+# Large archive files
+*.tar
+*.tar.gz
+*.zip
+*.7z
+
+# Downloaded Binaries / Executables
+k8s-manifests/kubectl
+k8s-manifests/minikube-linux-amd64
+kubectl
+minikube
+kubectl.exe
+minikube.exe
+*.exe
+*.dll
+*.so
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs and databases
+*.log
+*.sqlite
+
+# Helm / Kubernetes temporary files
+.helm/
+.kube/
+
+# Docker
+.dockerignore
